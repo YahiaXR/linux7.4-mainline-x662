@@ -31,14 +31,18 @@ For upstream Linux kernel documentation, see [`README`](README).
 | Input | Power & volume keys | Broken | `mt6358keys` + `keyboard` (`KPCOL0`/`KPCOL1`) wired in DTS; untested |
 | GPU | Mali-G52 MC2 (Panfrost) | Broken | `CONFIG_DRM_PANFROST=y` and `&gpu` enabled with `mt6358_vgpu_reg`; untested |
 | CPU | 2× Cortex-A75 + 6× Cortex-A55, frequency scaling | Broken | `mediatek-cpufreq` + DVFSRC wired in DTS; requires custom TF-A; untested |
-| Audio | Speaker, earpiece, headphones, mic | Broken | `mt6768-sound` + `mt6358codec` wired in DTS; external `i2c7@0x34` FourSemi `fs18xx` speaker amp not wired yet; untested |
+| Audio | Earpiece | Broken | `mt6358codec` receiver path wired in DTS; untested |
+| Audio | Loudspeaker | Broken | `mt6768-sound` I2S3 path wired in DTS; external `i2c7@0x34` FourSemi `fs18xx` speaker amp not wired yet; untested |
+| Audio | Headphones & mic | Broken | `mt6358codec` headset/mic paths wired in DTS; untested |
 | Modem | Calls, SMS, SIM | Broken | Not supported in `mt6768-mainline` (MediaTek CCCI) |
-| Camera | Rear & Front cameras | Broken | Not supported in `mt6768-mainline` |
+| Camera | Rear camera | Broken | Not supported in `mt6768-mainline` |
+| Camera | Front camera | Broken | Not supported in `mt6768-mainline` |
 | Network | Wi-Fi | Broken | `mt6768-mainline/connsys` (`wlan_drv_gen4m_6768.ko`) compiled; needs stock `vendor/firmware` + `nvdata` blobs; untested |
 | Network | Bluetooth | Broken | `mt6768-mainline/connsys` (`mtk_stp_hci.ko`) compiled; needs stock `vendor/firmware` + `BT_Addr`; untested |
 | Network | USB networking | Broken | `CONFIG_USB_CONFIGFS` (`RNDIS`/`NCM`/`ECM`/`ACM`) + `USB_ETH` enabled, `usb` OTG wired; untested |
 | Storage | Internal eMMC + microSD | Broken | `mmc0` (HS400 eMMC) and `mmc1` (SD) wired in DTS; untested |
-| Battery | Fuel gauge & charging | Broken | `mt6358gauge` + `rt9471` (`i2c5@0x53`) + `mt6370-tcpc` wired in DTS; untested |
+| Battery | Fuel gauge | Broken | `mt6358gauge` wired in DTS; untested |
+| Charging | USB charging & Type-C | Broken | `rt9471` (`i2c5@0x53`) + `mt6370-tcpc` wired in DTS; untested |
 | Sensors & LED | Ambient light, proximity, accel, mag, notification LED | Broken | `mmc5603`, `sc7a20`, `mn78911` not wired in DTS yet; `mt6370-indicator` node present; untested |
 | Flashlight | Rear torch / flash LED | Broken | `mt6370-flashlight` node present (stock also lists `aw36515` strobe on `i2c6@0x63`); untested |
 | Suspend | Deep sleep / idle | Broken | `mt6768-mainline` lacks SPM suspend firmware in TF-A |
